@@ -1,0 +1,111 @@
+// Version: 1.0.0
+type Category__537111785 = {#Accessories; #Clothes};
+type Data__628993992<T> = {var count : Nat__1040412405; elements : [var ?T]};
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Internal__1007892817<T> =
+  {children : [var ?Node__918630472<T>]; data : Data__628993992<T>};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__693487502<T> = {data : Data__628993992<T>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type Node__918630472<T> =
+  {#internal : Internal__1007892817<T>; #leaf : Leaf__693487502<T>};
+type OrderStatus__410458635 = {#Confirmed; #Delivered; #Pending};
+type Order__672624361 =
+  {
+    address : Text;
+    createdAt : Int;
+    customerName : Text;
+    id : Text;
+    paymentMethod : PaymentMethod__175163356;
+    price : Nat;
+    productId : Text;
+    productName : Text;
+    quantity : Nat;
+    selectedSize : Text;
+    status : OrderStatus__410458635;
+    userId : ?Text
+  };
+type PaymentMethod__175163356 = {#Bkash; #Nagad};
+type Product__910107709 =
+  {
+    category : Category__537111785;
+    id : Text;
+    images : [Text];
+    isLimitedOffer : Bool;
+    isSale : Bool;
+    name : Text;
+    price : Nat;
+    rating : Float;
+    reviewCount : Nat;
+    salePrice : ?Nat;
+    sizes : [Text];
+    stockStatus : StockStatus__1061665123;
+    subcategory : Subcategory__473687328;
+    variant : Text
+  };
+type RateLimitEntry__326414699 = {var failCount : Nat; var lockedUntil : Int};
+type StockStatus__1061665123 = {#InStock; #OutOfStock};
+type Subcategory__473687328 =
+  {
+    #Belts;
+    #Bracelets;
+    #Glasses;
+    #NeckChains;
+    #OversizedTShirts;
+    #Pants;
+    #Rings;
+    #Shirts
+  };
+type User__509831815 =
+  {
+    createdAt : Int;
+    var displayName : Text;
+    var email : Text;
+    id : Text;
+    name : Text;
+    var passwordHash : Text;
+    var passwordSalt : Text
+  };
+actor {
+  stable adminRateLimits :
+    {
+      var root : Node__1000929467<Text, RateLimitEntry__326414699>;
+      var size : Nat__1040412405
+    };
+  stable adminSessions :
+    {var root : Node__918630472<Text>; var size : Nat__1040412405};
+  stable nextOrderSeq : {var value : Nat};
+  stable orders :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Order__672624361]];
+      var elementIndex : Nat__1040412405
+    };
+  stable products :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Product__910107709]];
+      var elementIndex : Nat__1040412405
+    };
+  stable subscribers :
+    {var root : Node__918630472<Text>; var size : Nat__1040412405};
+  stable tokenCounter : {var value : Nat};
+  stable userRateLimits :
+    {
+      var root : Node__1000929467<Text, RateLimitEntry__326414699>;
+      var size : Nat__1040412405
+    };
+  stable userSessions :
+    {var root : Node__1000929467<Text, Text>; var size : Nat__1040412405};
+  stable users :
+    {
+      var root : Node__1000929467<Text, User__509831815>;
+      var size : Nat__1040412405
+    }
+};

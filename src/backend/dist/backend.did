@@ -1,0 +1,159 @@
+type UserToken = 
+ record {
+   token: text;
+   userEmail: text;
+   userId: text;
+   userName: text;
+ };
+type UserResult = 
+ variant {
+   err: text;
+   ok: UserToken;
+ };
+type UserProfileResult = 
+ variant {
+   err: text;
+   ok: UserProfile;
+ };
+type UserProfile = 
+ record {
+   createdAt: int;
+   email: text;
+   id: text;
+   name: text;
+ };
+type UserOrdersResult = 
+ variant {
+   err: text;
+   ok: vec Order;
+ };
+type UpdateStatusResult = 
+ variant {
+   err: text;
+   ok;
+ };
+type TextResult = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type SubscribeResult = 
+ variant {
+   err: text;
+   ok;
+ };
+type Subcategory = 
+ variant {
+   Belts;
+   Bracelets;
+   Glasses;
+   NeckChains;
+   OversizedTShirts;
+   Pants;
+   Rings;
+   Shirts;
+ };
+type StockStatus = 
+ variant {
+   InStock;
+   OutOfStock;
+ };
+type Product = 
+ record {
+   category: Category;
+   id: text;
+   images: vec text;
+   isLimitedOffer: bool;
+   isSale: bool;
+   name: text;
+   price: nat;
+   rating: float64;
+   reviewCount: nat;
+   salePrice: opt nat;
+   sizes: vec text;
+   stockStatus: StockStatus;
+   subcategory: Subcategory;
+   "variant": text;
+ };
+type PlaceOrderResult = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type PlaceOrderRequest = 
+ record {
+   address: text;
+   customerName: text;
+   paymentMethod: PaymentMethod;
+   price: nat;
+   productId: text;
+   productName: text;
+   quantity: nat;
+   selectedSize: text;
+   userId: opt text;
+ };
+type PaymentMethod = 
+ variant {
+   Bkash;
+   Nagad;
+ };
+type OrderStatus = 
+ variant {
+   Confirmed;
+   Delivered;
+   Pending;
+ };
+type Order = 
+ record {
+   address: text;
+   createdAt: int;
+   customerName: text;
+   id: text;
+   paymentMethod: PaymentMethod;
+   price: nat;
+   productId: text;
+   productName: text;
+   quantity: nat;
+   selectedSize: text;
+   status: OrderStatus;
+   userId: opt text;
+ };
+type Category = 
+ variant {
+   Accessories;
+   Clothes;
+ };
+type AdminLoginResult = 
+ variant {
+   err: text;
+   ok: text;
+ };
+service : {
+  adminLogin: (email: text, password: text) -> (AdminLoginResult);
+  changePassword: (token: text, currentPassword: text, newPassword: text) ->
+   (TextResult);
+  checkAdminToken: (token: text) -> (bool) query;
+  getAllOrders: (token: text) -> (variant {
+                                    err: text;
+                                    ok: vec Order;
+                                  });
+  getProduct: (id: text) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: Category) -> (vec Product) query;
+  getProductsBySubcategory: (subcategory: Subcategory) -> (vec Product) query;
+  getSubscribers: (token: text) -> (variant {
+                                      err: text;
+                                      ok: vec text;
+                                    });
+  getUserOrders: (token: text) -> (UserOrdersResult) query;
+  getUserProfile: (token: text) -> (UserProfileResult) query;
+  loginUser: (email: text, password: text) -> (UserResult);
+  logoutUser: (token: text) -> ();
+  placeOrder: (req: PlaceOrderRequest) -> (PlaceOrderResult);
+  registerUser: (name: text, email: text, password: text) -> (UserResult);
+  subscribeNewsletter: (email: text) -> (SubscribeResult);
+  updateOrderStatus: (token: text, orderId: text, newStatus: OrderStatus) ->
+   (UpdateStatusResult);
+  updateUserProfile: (token: text, name: text, newEmail: opt text) ->
+   (TextResult);
+}

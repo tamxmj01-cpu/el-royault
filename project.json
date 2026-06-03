@@ -1,0 +1,28 @@
+{
+  "overview": "Midnight Vault is a premium Gen Z streetwear eCommerce site selling accessories (rings, bracelets, chains, glasses, watches) and clothes (shirts, oversized tees, pants). Features a full cart, checkout with Bkash/Nagad payment instructions, order management, and a login-protected admin panel.",
+  "features": [
+    "Product catalog with accessories and clothes",
+    "Cart with add/remove and order flow",
+    "Purchase page with Bkash/Nagad payment instructions",
+    "Auto-generated order IDs and confirmation popup",
+    "Login-protected admin panel with order status tracking",
+    "Sale and Limited Offer badges on select products",
+    "Search bar and price/category/type filters",
+    "Trust & Safety section and newsletter signup",
+    "Privacy Policy, Return Policy, Shipping Info pages",
+    "Sticky navbar with dropdowns, mobile-responsive design"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "ecommerce",
+    "streetwear",
+    "accessories",
+    "fashion",
+    "gen-z",
+    "cart",
+    "admin-panel",
+    "minimal",
+    "premium"
+  ],
+  "last_updated": "2026-04-26T11:23:49.618Z"
+}
